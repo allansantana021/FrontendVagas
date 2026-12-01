@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-fundo text-slate-800 antialiased;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  a {
+    @apply text-brand-600;
+  }
+}
+
+/* Padrões repetidos em várias telas (o layout usa classes utilitárias direto no JSX) */
+@layer components {
+  .btn-primario,
+  .btn-claro,
+  .btn-perigo {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-claro {
+    @apply border border-slate-200 bg-white text-slate-800 hover:bg-slate-50;
+  }
+  .btn-perigo {
+    @apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  a.btn-primario {
+    @apply text-white;
+  }
+  a.btn-claro {
+    @apply text-slate-800;
+  }
+  .btn-icone {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:opacity-50;
+  }
+  .btn-icone-perigo {
+    @apply hover:border-red-200 hover:bg-red-50 hover:text-red-600;
+  }
+
+  .campo {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .campo-erro {
+    @apply border-red-400;
+  }
+  .rotulo {
+    @apply flex flex-col gap-1.5 text-xs font-semibold text-slate-700;
+  }
+  .msg-erro {
+    @apply text-xs font-medium text-red-600;
+  }
+
+  .cartao {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .sobretitulo {
+    @apply mb-1 text-xs font-bold uppercase tracking-widest text-brand-600;
+  }
+
+  .selo,
+  .etiqueta {
+    @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+  .cor-verde {
+    @apply bg-emerald-50 text-emerald-700;
+  }
+  .cor-amarelo {
+    @apply bg-amber-50 text-amber-700;
+  }
+  .cor-vermelho {
+    @apply bg-red-50 text-red-700;
+  }
+  .cor-cinza {
+    @apply bg-slate-100 text-slate-600;
+  }
+  .cor-azul {
+    @apply bg-brand-50 text-brand-600;
+  }
+}
