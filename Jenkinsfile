@@ -8,8 +8,9 @@ pipeline {
     environment {
         APP_NAME = 'vagas-react-frontend'
         APP_PORT = '7530'
-        BASE_PATH = '/vagas/'
         GIT_URL = 'https://github.com/allansantana021/FrontendVagas'
+        NEXT_PUBLIC_API_URL   = 'http://academico3.rj.senac.br/vagas/gateway'
+        NEXT_PUBLIC_USAR_MOCK = 'false'
     }
 
     stages {
@@ -32,49 +33,39 @@ pipeline {
             }
         }
 
-        stage('Compilar Projeto React') {
+        stage('Compilar Projeto Next') {
             steps {
-                sh "npm run build -- --base=${BASE_PATH}"
+                sh 'npm run build'
             }
         }
 
         stage('Construir Imagem Docker') {
             steps {
-                script {
-                    def imageTag = "${APP_NAME}:${env.BUILD_ID}"
-
-                    sh "docker build -t ${imageTag} ."
-                }
+                sh "docker build -t ${APP_NAME}:${env.BUILD_ID} ."
             }
         }
 
         stage('Fazer Deploy') {
             steps {
-                script {
-                    def imageTag = "${APP_NAME}:${env.BUILD_ID}"
-
-                    sh "docker stop ${APP_NAME} || true"
-                    sh "docker rm ${APP_NAME} || true"
-
-                    sh """
-                        docker run -d \
-                            --name ${APP_NAME} \
-                            --restart unless-stopped \
-                            -p ${APP_PORT}:80 \
-                            ${imageTag}
-                    """
-                }
+                sh "docker stop ${APP_NAME} || true"
+                sh "docker rm ${APP_NAME} || true"
+                sh """
+                    docker run -d \
+                        --name ${APP_NAME} \
+                        --restart unless-stopped \
+                        -p ${APP_PORT}:80 \
+                        ${APP_NAME}:${env.BUILD_ID}
+                """
             }
         }
     }
 
     post {
         success {
-            echo 'Deploy React realizado com sucesso!'
+            echo 'Deploy do front realizado com sucesso!'
         }
-
         failure {
-            echo 'Houve um erro durante o deploy.'
+            echo 'Houve um erro durante o deploy do front.'
         }
     }
 }
