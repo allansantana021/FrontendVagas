@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
-      port: 5173,
+      port: 3000,
       // Em desenvolvimento, "/gateway/..." é repassado para o API Gateway (porta 7531).
       // Assim o navegador fala só com o próprio front e não depende de CORS.
       proxy: {
