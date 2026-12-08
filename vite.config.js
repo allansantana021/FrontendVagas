@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
       // Assim o navegador fala só com o próprio front e não depende de CORS.
       proxy: {
         '/gateway': {
-          target: env.VITE_PROXY_TARGET || 'http://localhost:7531',
+          target: env.VITE_PROXY_TARGET || 'http://10.136.38.50:7531',
           changeOrigin: true,
           rewrite: (caminho) => caminho.replace(/^\/gateway/, ''),
         },
