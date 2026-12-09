@@ -14,7 +14,6 @@ pipeline {
     }
 
     stages {
-        
 
         stage('Verificar Repositório') {
             steps {
@@ -34,11 +33,11 @@ pipeline {
             }
         }
 
-    stage('Compilar Projeto') {
-    steps {
-        sh 'npm run build -- --base=/vagas/'
-    }
-}
+        stage('Compilar Projeto Next') {
+            steps {
+                sh 'npm run build'
+            }
+        }
 
         stage('Construir Imagem Docker') {
             steps {
