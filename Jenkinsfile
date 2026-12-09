@@ -9,7 +9,7 @@ pipeline {
         APP_NAME = 'vagas-react-frontend'
         APP_PORT = '7530'
         GIT_URL = 'https://github.com/allansantana021/FrontendVagas'
-        NEXT_PUBLIC_API_URL   = 'http://academico3.rj.senac.br/vagas/gateway'
+        VITE_API_URL = 'http://academico3.rj.senac.br/vagas/gateway'
         NEXT_PUBLIC_USAR_MOCK = 'false'
     }
 
@@ -33,11 +33,11 @@ pipeline {
             }
         }
 
-       stage('Compilar Projeto') {
-    steps {
-        sh 'npm run build -- --base=/vagas/'
-    }
-}
+        stage('Compilar Projeto Next') {
+            steps {
+                sh 'npm run build'
+            }
+        }
 
         stage('Construir Imagem Docker') {
             steps {
