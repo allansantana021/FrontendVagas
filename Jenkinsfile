@@ -33,11 +33,11 @@ pipeline {
             }
         }
 
-        stage('Compilar Projeto Next') {
-            steps {
-                sh 'npm run build'
-            }
-        }
+       stage('Compilar Projeto') {
+    steps {
+        sh 'npm run build -- --base=/vagas/'
+    }
+}
 
         stage('Construir Imagem Docker') {
             steps {
