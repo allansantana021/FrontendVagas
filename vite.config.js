@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       proxy: {
         '/gateway': {
-          target: env.VITE_PROXY_TARGET || 'http://10.136.38.50:7531',
+          target: env.VITE_PROXY_TARGET || 'http://academico3.rj.senac.br/backendvagas/gateway/',
           changeOrigin: true,
           rewrite: (caminho) => caminho.replace(/^\/gateway/, ''),
         },
