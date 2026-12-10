@@ -9,8 +9,8 @@ pipeline {
         APP_NAME = 'vagas-react-frontend'
         APP_PORT = '7530'
         GIT_URL = 'https://github.com/allansantana021/FrontendVagas'
-        VITE_API_URL = 'http://academico3.rj.senac.br/vagas/gateway'
-        NEXT_PUBLIC_USAR_MOCK = 'false'
+        // Caminho (relativo) do gateway no servidor da escola. Relativo = mesmo domínio do site, sem CORS.
+        VITE_API_URL = '/backendvagas/gateway'
     }
 
     stages {
@@ -33,9 +33,10 @@ pipeline {
             }
         }
 
-        stage('Compilar Projeto Next') {
+        stage('Compilar Projeto') {
             steps {
-                sh 'npm run build'
+                // O site é publicado em http://.../vagas/, por isso o --base
+                sh 'npm run build -- --base=/vagas/'
             }
         }
 
